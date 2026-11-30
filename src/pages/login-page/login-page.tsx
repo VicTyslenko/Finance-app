@@ -1,14 +1,15 @@
+import { LoginForm } from "./login-form";
+
 export const LoginPage = () => {
   return (
     <div className="flex gap-10 p-4 h-screen">
-      {/* Login logo */}
-      <div className="relative h-full shrink-0">
+      {/*Picture section */}
+      <section className="relative h-full shrink-0">
         <img
           className="rounded-xl h-full w-auto"
           src="/assets/images/illustration-authentication.svg"
           alt=""
         />
-        {/* Main text */}
         <div className="flex flex-col gap-5 absolute bottom-10 left-8 max-w-100">
           <h1 className="text-white text-[32px] leading-[1.2] font-bold">
             Keep track of your money and save for your future
@@ -23,7 +24,9 @@ export const LoginPage = () => {
           src="/assets/images/logo-large.svg"
           alt="finance"
         />
-      </div>
+      </section>
+      {/* Login form section */}
+      <LoginForm />
     </div>
   );
 };
