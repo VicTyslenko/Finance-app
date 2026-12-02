@@ -1,7 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
+import { useCreateUser } from "../../entities/users/hooks";
 import { DefaultButton } from "../../shared/components/buttons/default-button/default-button";
 import { DefaultInput } from "../../shared/components/form/default-input";
 import { ERROR_CLASS, LABEL_BASE } from "../data";
@@ -14,10 +17,19 @@ export const SignUpForm = () => {
     resolver: zodResolver(signupValidation),
   });
 
-  const { errors } = formState;
+  const navigate = useNavigate();
 
-  const onSubmit = (values: SignUpValues) => {
-    console.log(values);
+  const { mutateAsync: createUser, error } = useCreateUser();
+  const { errors } = formState;
+  const onSubmit = async (values: SignUpValues) => {
+    try {
+      await createUser(values);
+      navigate("/");
+      reset();
+      toast.success("User created successfully!");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -69,6 +81,11 @@ export const SignUpForm = () => {
             Login
           </Link>
         </div>
+        {error?.message && (
+          <p className="text-red-500 text-sm flex justify-center mt-4">
+            {error.message}
+          </p>
+        )}
       </div>
     </section>
   );

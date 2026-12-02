@@ -14,3 +14,17 @@ export type UserResponse = {
   avatar_url: string;
   balance: number;
 };
+
+export type CreateUser = {
+  name: string;
+  email: string;
+  password: string;
+};
+
+export type CreateUserResponse = {
+  user_id: number;
+  email: string;
+  full_name: string;
+  created_at: string;
+  balance: number;
+};

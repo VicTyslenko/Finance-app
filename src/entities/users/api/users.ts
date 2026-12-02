@@ -1,5 +1,10 @@
 import { api } from "../../../shared/client";
-import type { UserResponse, Users } from "../models";
+import type {
+  CreateUser,
+  CreateUserResponse,
+  UserResponse,
+  Users,
+} from "../models";
 
 import { usersPaths } from "./paths";
 
@@ -10,5 +15,13 @@ export const getUsers = async (): Promise<Users[]> => {
 
 export const getUser = async (user_id: number): Promise<UserResponse> => {
   const data = await api.get<UserResponse>(usersPaths.getUser(user_id));
+  return data;
+};
+
+export const createUser = async (
+  body: CreateUser,
+): Promise<CreateUserResponse> => {
+  const data = await api.post<CreateUserResponse>(usersPaths.create, {}, body);
+
   return data;
 };

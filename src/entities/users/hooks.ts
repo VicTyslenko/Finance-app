@@ -1,6 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { getUser, getUsers } from "./api/users";
+import { createUser, getUser, getUsers } from "./api/users";
+import type { CreateUser } from "./models";
 
 export const useGetUsers = () =>
   useQuery({
@@ -13,3 +14,11 @@ export const useGetUser = (id: number) =>
     queryKey: ["user"],
     queryFn: () => getUser(id),
   });
+
+export const useCreateUser = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: CreateUser) => createUser(body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["users"] }),
+  });
+};
