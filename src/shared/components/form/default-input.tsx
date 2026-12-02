@@ -10,10 +10,10 @@ export const DefaultInput = ({
   ...props
 }: InputProps) => {
   return (
-    <div className="border bg-transparent rounded-md shadow-md p-2 relative">
+    <div className="border bg-transparent rounded-md shadow-md relative">
       <input
         type="text"
-        className="w-full h-full outline-none placeholder:text-sm text-gray-600 text-sm"
+        className="w-full p-2 h-full outline-none placeholder:text-sm text-gray-600 text-sm"
         {...props}
       />
       {withIcon && (
