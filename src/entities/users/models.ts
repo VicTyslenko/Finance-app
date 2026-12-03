@@ -22,9 +22,13 @@ export type CreateUser = {
 };
 
 export type CreateUserResponse = {
-  user_id: number;
-  email: string;
-  full_name: string;
-  created_at: string;
-  balance: number;
+  access_token: string;
+  token_type: string;
+  user: {
+    user_id: 0;
+    email: string;
+    full_name: string;
+    created_at: string;
+    balance: 0;
+  };
 };

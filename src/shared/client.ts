@@ -1,5 +1,7 @@
 import { API_URL } from "./config";
 
+const TOKEN_KEY = "token";
+
 export class ApiError extends Error {
   status: number;
   payload: unknown;
@@ -18,11 +20,13 @@ const request = async <T>(
   path: string,
   { body, headers, ...init }: Options,
 ): Promise<T> => {
+  const token = localStorage.getItem(TOKEN_KEY);
+
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
       ...(body !== undefined && { "Content-Type": "application/json" }),
-      ...headers,
+      ...(token && { Authorization: `Bearer ${token}` }),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });

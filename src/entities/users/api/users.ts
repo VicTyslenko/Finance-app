@@ -13,8 +13,8 @@ export const getUsers = async (): Promise<Users[]> => {
   return data;
 };
 
-export const getUser = async (user_id: number): Promise<UserResponse> => {
-  const data = await api.get<UserResponse>(usersPaths.getUser(user_id));
+export const getUser = async (): Promise<UserResponse> => {
+  const data = await api.get<UserResponse>(usersPaths.getUser);
   return data;
 };
 

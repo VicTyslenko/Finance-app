@@ -23,7 +23,11 @@ export const SignUpForm = () => {
   const { errors } = formState;
   const onSubmit = async (values: SignUpValues) => {
     try {
-      await createUser(values);
+      const data = await createUser(values);
+
+      const token = data.access_token;
+
+      localStorage.setItem("token", token);
       navigate("/");
       reset();
       toast.success("User created successfully!");

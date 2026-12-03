@@ -9,10 +9,10 @@ export const useGetUsers = () =>
     queryFn: getUsers,
   });
 
-export const useGetUser = (id: number) =>
+export const useGetUser = () =>
   useQuery({
     queryKey: ["user"],
-    queryFn: () => getUser(id),
+    queryFn: () => getUser(),
   });
 
 export const useCreateUser = () => {

@@ -1,4 +1,3 @@
-import { useGetUsers } from "../entities/users/hooks";
 import { BudgetsPage } from "../pages/budgets/budgets-page";
 import { OverviewPage } from "../pages/overview/overview-page";
 import { PotsPage } from "../pages/pots/pots-page";
@@ -21,9 +20,6 @@ export const MainContent = () => {
     getLatestTransactions,
     limitedTransactions,
   } = useMainContent();
-
-  const { data: users } = useGetUsers();
-  console.log(users);
 
   return (
     <div className="flex flex-3 flex-col px-8 pb-8 overflow-y-auto scrollbar-slim">
