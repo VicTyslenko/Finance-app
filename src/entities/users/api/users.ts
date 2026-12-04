@@ -25,3 +25,11 @@ export const createUser = async (
 
   return data;
 };
+
+export const userLogin = async (body: {
+  email: string;
+  password: string;
+}): Promise<CreateUserResponse> => {
+  const data = await api.post<CreateUserResponse>(usersPaths.login, {}, body);
+  return data;
+};

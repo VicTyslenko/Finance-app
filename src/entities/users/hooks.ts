@@ -1,7 +1,16 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { createUser, getUser, getUsers } from "./api/users";
-import type { CreateUser } from "./models";
+import { createUser, getUser, getUsers, userLogin } from "./api/users";
+import type { CreateUser, CreateUserResponse } from "./models";
+
+const useStartSession = () => {
+  const queryClient = useQueryClient();
+  return (data: CreateUserResponse) => {
+    localStorage.setItem("token", data.access_token);
+    queryClient.clear();
+    queryClient.setQueryData(["user"], data.user);
+  };
+};
 
 export const useGetUsers = () =>
   useQuery({
@@ -16,9 +25,19 @@ export const useGetUser = () =>
   });
 
 export const useCreateUser = () => {
-  const queryClient = useQueryClient();
+  const startSession = useStartSession();
+
   return useMutation({
     mutationFn: (body: CreateUser) => createUser(body),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["users"] }),
+    onSuccess: startSession,
+  });
+};
+
+export const useUserLogin = () => {
+  const startSession = useStartSession();
+
+  return useMutation({
+    mutationFn: (body: { email: string; password: string }) => userLogin(body),
+    onSuccess: startSession,
   });
 };
