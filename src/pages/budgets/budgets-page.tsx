@@ -103,11 +103,9 @@ export const BudgetsPage = ({
         </div>
       )}
       {isModalOpen && (
-        <DefaultModal
-          children={
-            <NewBudgetForm mode={formMode} selectedBudget={selectedBudget} />
-          }
-        />
+        <DefaultModal>
+          <NewBudgetForm mode={formMode} selectedBudget={selectedBudget} />
+        </DefaultModal>
       )}
 
       {isWarningOpen && (

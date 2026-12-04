@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
 import { useCreateUser } from "../../entities/users/hooks";
+import { ApiError } from "../../shared/client";
 import { DefaultButton } from "../../shared/components/buttons/default-button/default-button";
 import { DefaultInput } from "../../shared/components/form/default-input";
 import { ERROR_CLASS, LABEL_BASE } from "../data";
@@ -12,7 +13,7 @@ import { ERROR_CLASS, LABEL_BASE } from "../data";
 import { signupValidation, type SignUpValues } from "./signupValidation";
 
 export const SignUpForm = () => {
-  const { register, formState, handleSubmit, reset } = useForm<SignUpValues>({
+  const { register, formState, handleSubmit } = useForm<SignUpValues>({
     defaultValues: { name: "", email: "", password: "" },
     resolver: zodResolver(signupValidation),
   });
@@ -21,18 +22,16 @@ export const SignUpForm = () => {
 
   const { mutateAsync: createUser, error } = useCreateUser();
   const { errors } = formState;
+
   const onSubmit = async (values: SignUpValues) => {
     try {
-      const data = await createUser(values);
-
-      const token = data.access_token;
-
-      localStorage.setItem("token", token);
+      await createUser(values);
       navigate("/");
-      reset();
       toast.success("User created successfully!");
     } catch (error) {
-      console.log(error);
+      toast.error(
+        error instanceof ApiError ? error.message : "Somethin went wrong",
+      );
     }
   };
 

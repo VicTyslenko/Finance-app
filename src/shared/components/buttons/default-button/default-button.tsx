@@ -11,6 +11,7 @@ export const DefaultButton = ({
 }: ButtonProps) => {
   return (
     <button
+      type={type}
       className={`${BASE_CLASS} ${variant && variants[variant as Variants]} ${customClass ?? ""}`}
       {...props}
     >

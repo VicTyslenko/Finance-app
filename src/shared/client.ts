@@ -7,10 +7,10 @@ export class ApiError extends Error {
   payload: unknown;
   constructor(status: number, payload: unknown, message: string) {
     super(message);
-    ((this.status = status),
-      (this.name = "ApiError"),
-      (this.message = message),
-      (this.payload = payload));
+    this.status = status;
+    this.name = "ApiError";
+    this.message = message;
+    this.payload = payload;
   }
 }
 
@@ -27,6 +27,7 @@ const request = async <T>(
     headers: {
       ...(body !== undefined && { "Content-Type": "application/json" }),
       ...(token && { Authorization: `Bearer ${token}` }),
+      ...headers,
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });

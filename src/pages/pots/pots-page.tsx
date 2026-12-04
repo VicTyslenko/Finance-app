@@ -64,7 +64,7 @@ export const PotsPage = () => {
           + Add New Pot
         </DefaultButton>
 
-        {isOpen && <DefaultModal children={renderModal()} />}
+        {isOpen && <DefaultModal>{renderModal()}</DefaultModal>}
       </div>
 
       {/* Pots cards */}

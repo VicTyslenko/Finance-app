@@ -1,7 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
+import { useUserLogin } from "../../entities/users/hooks";
+import { ApiError } from "../../shared/client";
 import { DefaultButton } from "../../shared/components/buttons/default-button/default-button";
 import { DefaultInput } from "../../shared/components/form/default-input";
 import { ERROR_CLASS, LABEL_BASE } from "../data";
@@ -9,15 +13,27 @@ import { ERROR_CLASS, LABEL_BASE } from "../data";
 import { loginValidationSchema, type LoginValues } from "./validation";
 
 export const LoginForm = () => {
-  const { register, formState, reset, handleSubmit } = useForm({
+  const { register, formState, handleSubmit } = useForm({
     defaultValues: { email: "", password: "" },
     resolver: zodResolver(loginValidationSchema),
   });
 
+  const navigate = useNavigate();
+
+  const { mutateAsync: loginUser } = useUserLogin();
+
   const { errors } = formState;
 
-  const onSubmit = (values: LoginValues) => {
-    console.log(values);
+  const onSubmit = async (values: LoginValues) => {
+    try {
+      await loginUser(values);
+      navigate("/");
+      toast.success("User logged in successfully!");
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError ? error?.message : "Something went wrong.",
+      );
+    }
   };
   return (
     <section className="w-full bg-inherit flex items-center justify-center">
@@ -31,7 +47,7 @@ export const LoginForm = () => {
             <label htmlFor="email" className={`${LABEL_BASE}`}>
               Email
             </label>
-            <DefaultInput id="email" />
+            <DefaultInput id="email" {...register("email")} />
             {errors.email && (
               <div className={ERROR_CLASS}>{errors.email?.message}</div>
             )}
@@ -40,7 +56,7 @@ export const LoginForm = () => {
             <label htmlFor="password" className={`${LABEL_BASE}`}>
               Password
             </label>
-            <DefaultInput id="password" withIcon />
+            <DefaultInput id="password" withIcon {...register("password")} />
             {errors.password && (
               <div className={ERROR_CLASS}>{errors.password?.message}</div>
             )}
