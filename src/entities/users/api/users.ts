@@ -33,3 +33,5 @@ export const userLogin = async (body: {
   const data = await api.post<CreateUserResponse>(usersPaths.login, {}, body);
   return data;
 };
+
+

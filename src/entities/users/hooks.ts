@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 
 import { createUser, getUser, getUsers, userLogin } from "./api/users";
 import type { CreateUser, CreateUserResponse } from "./models";
@@ -42,4 +43,18 @@ export const useUserLogin = () => {
     mutationFn: (body: { email: string; password: string }) => userLogin(body),
     onSuccess: startSession,
   });
+};
+
+export const useUserLogout = () => {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    queryClient.clear();
+    navigate("/login");
+  };
+
+  
+  return { logout };
 };
