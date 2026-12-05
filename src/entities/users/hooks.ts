@@ -22,6 +22,8 @@ export const useGetUser = () =>
   useQuery({
     queryKey: ["user"],
     queryFn: () => getUser(),
+    enabled: !!localStorage.getItem("token"),
+    retry: false,
   });
 
 export const useCreateUser = () => {
