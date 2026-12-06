@@ -56,7 +56,12 @@ export const LoginForm = () => {
             <label htmlFor="password" className={`${LABEL_BASE}`}>
               Password
             </label>
-            <DefaultInput id="password" withIcon {...register("password")} />
+            <DefaultInput
+              id="password"
+              withIcon
+              {...register("password")}
+              autoComplete="current-password"
+            />
             {errors.password && (
               <div className={ERROR_CLASS}>{errors.password?.message}</div>
             )}
