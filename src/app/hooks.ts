@@ -21,7 +21,7 @@ export const useMainContent = () => {
     .reduce((acc, i) => acc + i.amount, 0);
 
   const formattedExpenses = Math.abs(expenses);
-  const { data: currentUser } = useGetUser(2);
+  const { data: currentUser } = useGetUser();
 
   const getLatestTransactions = (cat: Category) =>
     transactions

@@ -26,7 +26,9 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
 
   const onSubmit: SubmitHandler<BudgetValidationBody> = async (values) => {
     const onSuccess = () => {
-      (reset(), closeModal());
+      reset();
+      closeModal();
+
       const message = mode === "new" ? "Budget created!" : "Budget updated!";
       toast.success(`${message}`);
     };

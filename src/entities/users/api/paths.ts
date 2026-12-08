@@ -1,4 +1,6 @@
 export const usersPaths = {
   getUsers: "/users",
-  getUser: (user_id: number) => `/users/${user_id}`,
+  getUser: `/users/user`,
+  create: "/users",
+  login: "/auth/login",
 };

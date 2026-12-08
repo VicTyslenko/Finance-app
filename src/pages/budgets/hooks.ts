@@ -36,7 +36,8 @@ export const useBudgetsPage = () => {
       { budgetId: selectedId, userId: 2 },
       {
         onSuccess: () => {
-          (setSelectedId(null), closeWarningModal());
+          setSelectedId(null);
+          closeWarningModal();
           toast.success("Budget deleted!");
         },
         onError: () => {
