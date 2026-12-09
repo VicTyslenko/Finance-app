@@ -15,6 +15,5 @@ export const DEFAULT_THEME = budgetThemes[0];
 
 export const defaultValues: CreateBudgetBody = {
   category: budgetCategory.ENTERTAINMENT,
-  maximum_spend: "",
   theme: DEFAULT_THEME.name,
 };

@@ -21,6 +21,7 @@ export const NewBudgetForm = ({ mode, selectedBudget }: BudgetFormProps) => {
     handleSubmit,
     setValue,
     theme,
+    errors,
   } = useBudgetForm({ mode, selectedBudget });
 
   return (
@@ -66,9 +67,10 @@ export const NewBudgetForm = ({ mode, selectedBudget }: BudgetFormProps) => {
         <div>
           <FormLabel text="Maximum Spend" />
           <DefaultInput
-            {...register("maximum_spend")}
+            {...register("maximum_spend", { valueAsNumber: true })}
             placeholder="$  e.g.2000"
           />
+          {errors && <span className="text-red-600 text-sm">{errors.maximum_spend?.message}</span>}
         </div>
 
         {/* Theme */}

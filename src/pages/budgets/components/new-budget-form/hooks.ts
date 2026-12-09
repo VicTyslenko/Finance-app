@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -5,19 +6,25 @@ import {
   useBudgetCreate,
   useUpdateBudget,
 } from "../../../../entities/budgets/hooks";
+import { useGetUser } from "../../../../entities/users/hooks";
 import { useModalStore } from "../../../../shared/components/modals/modals-store";
 import { parseErrorMessage } from "../../lib";
 import { budgetCategory } from "../../models";
 
 import { budgetThemes, DEFAULT_THEME, defaultValues } from "./data";
 import type { BudgetFormProps } from "./models";
-import { type BudgetValidationBody } from "./validation";
+import { validationSchema, type BudgetValidationBody } from "./validation";
 
 export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
-  const { register, handleSubmit, watch, setValue, reset } =
+  const { register, handleSubmit, watch, setValue, reset, formState } =
     useForm<BudgetValidationBody>({
       defaultValues: selectedBudget ? selectedBudget : defaultValues,
+      resolver: zodResolver(validationSchema),
     });
+
+  const { errors } = formState;
+
+  const { data: currentUser } = useGetUser();
 
   const closeModal = useModalStore((state) => state.closeModal);
 
@@ -37,8 +44,12 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       toast.error(parseErrorMessage(err) || "Something went wrong");
       closeModal();
     };
+
     if (mode === "new") {
-      createBudget({ userId: 2, body: values }, { onSuccess, onError });
+      createBudget(
+        { userId: currentUser?.user_id, body: values },
+        { onSuccess, onError },
+      );
       return;
     }
     if (!selectedBudget) return;
@@ -69,5 +80,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
     handleSubmit,
     setValue,
     theme,
+    errors,
   };
 };

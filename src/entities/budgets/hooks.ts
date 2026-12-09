@@ -8,10 +8,11 @@ import {
 } from "./api/budgets";
 import type { Budget, UpdateBudget } from "./models";
 
-export const useGetBudgets = (id: number) => {
+export const useGetBudgets = (id?: number) => {
   return useQuery({
     queryKey: ["budgets", id],
     queryFn: () => getBudgets(id),
+    enabled: !!id,
   });
 };
 
@@ -28,7 +29,7 @@ export const useBudgetCreate = () => {
 export const useDeleteBudget = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ budgetId, userId }: { budgetId: number; userId: number }) =>
+    mutationFn: ({ budgetId, userId }: { budgetId: number; userId?: number }) =>
       deleteBudget({ budgetId, userId }),
 
     onSuccess: () => {

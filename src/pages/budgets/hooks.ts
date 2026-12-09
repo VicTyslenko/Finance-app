@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 
 import { useDeleteBudget, useGetBudgets } from "../../entities/budgets/hooks";
+import { useGetUser } from "../../entities/users/hooks";
 import {
   useModalStore,
   useWarnModalStore,
@@ -10,6 +11,8 @@ import {
 
 export const useBudgetsPage = () => {
   const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const { data: currentUser } = useGetUser();
 
   // Modals states
   const openModal = useModalStore((state) => state.openModal);
@@ -19,7 +22,7 @@ export const useBudgetsPage = () => {
   const formMode = useModalStore((state) => state.formMode);
 
   // Tanstack data/mutation
-  const { data: budgets = [] } = useGetBudgets(2);
+  const { data: budgets = [] } = useGetBudgets(currentUser?.user_id);
   const { mutate: deleteBudget } = useDeleteBudget();
 
   const selectedBudget = budgets.find((b) => b.budget_id === selectedId);
@@ -33,7 +36,7 @@ export const useBudgetsPage = () => {
     if (!selectedId) return;
 
     deleteBudget(
-      { budgetId: selectedId, userId: 2 },
+      { budgetId: selectedId, userId: currentUser?.user_id },
       {
         onSuccess: () => {
           setSelectedId(null);

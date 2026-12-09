@@ -4,7 +4,7 @@ import type { Budget, BudgetResponse, UpdateBudget } from "../models";
 import { budgetPaths } from "./paths";
 
 // Get all budgets for user
-export const getBudgets = async (id: number): Promise<BudgetResponse[]> => {
+export const getBudgets = async (id?: number): Promise<BudgetResponse[]> => {
   const data = await api.get<BudgetResponse[]>(`/budgets/${id}`);
 
   return data;
@@ -27,7 +27,7 @@ export const deleteBudget = async ({
   userId,
 }: {
   budgetId: number;
-  userId: number;
+  userId?: number;
 }) => {
   await api.delete(budgetPaths.delete(budgetId, userId));
 };
