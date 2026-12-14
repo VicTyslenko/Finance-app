@@ -40,15 +40,12 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       toast.success(`${message}`);
     };
 
-    const onError = (err: Error) => {
-      toast.error(parseErrorMessage(err) || "Something went wrong");
-      closeModal();
-    };
-
     if (mode === "new") {
       createBudget(
         { userId: currentUser?.user_id, body: values },
-        { onSuccess, onError },
+        {
+          onSuccess,
+        },
       );
       return;
     }
@@ -57,9 +54,11 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       {
         budgetId: selectedBudget?.budget_id,
         body: values,
-        userId: 2,
+        userId: currentUser?.user_id,
       },
-      { onSuccess, onError },
+      {
+        onSuccess,
+      },
     );
   };
 
@@ -69,7 +68,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
     budgetThemes.find((o) => o.name === theme)?.value ?? DEFAULT_THEME.value;
 
   const errorMessage = parseErrorMessage(error);
-
   return {
     closeModal,
     category,

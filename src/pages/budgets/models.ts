@@ -8,7 +8,7 @@ export const budgetCategory = {
   ENTERTAINMENT: "Entertainment",
   BILLS: "Bills",
   GROCERIES: "Groceries",
-  DINING: "Dining out",
+  DINING: "Dining Out",
   TRANSPORT: "Transportation",
   PERSONAL: "Personal Care",
   EDUCATION: "Education",

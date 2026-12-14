@@ -70,7 +70,11 @@ export const NewBudgetForm = ({ mode, selectedBudget }: BudgetFormProps) => {
             {...register("maximum_spend", { valueAsNumber: true })}
             placeholder="$  e.g.2000"
           />
-          {errors && <span className="text-red-600 text-sm">{errors.maximum_spend?.message}</span>}
+          {errors && (
+            <span className="text-red-600 text-sm">
+              {errors.maximum_spend?.message}
+            </span>
+          )}
         </div>
 
         {/* Theme */}
