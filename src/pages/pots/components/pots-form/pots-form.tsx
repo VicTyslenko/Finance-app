@@ -1,85 +1,31 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-
-import { useCreatePot } from "../../../../entities/pots/hooks";
-import { useUpdatePot } from "../../../../entities/pots/hooks";
 import type { PotResponse } from "../../../../entities/pots/models";
-import type { UserResponse } from "../../../../entities/users/models";
 import { CloseButton } from "../../../../shared/components/buttons/close-button";
 import { DefaultButton } from "../../../../shared/components/buttons/default-button/default-button";
 import { DefaultDropdown } from "../../../../shared/components/dropdown/default-dropdown";
 import { DropdownItem } from "../../../../shared/components/dropdown/dropdown-item";
 import { DefaultInput } from "../../../../shared/components/form/default-input";
 import { FormLabel } from "../../../../shared/components/form/form-label";
-import { useModalStore } from "../../../../shared/components/modals/modals-store";
 
-import { DEFAULT_POT_THEME, defaultPotsValues, potThemes } from "./data";
-import { validationPotSchema, type PotsValidationBody } from "./validation";
+import { usePotsForm } from "./hooks";
 
 export const NewPotsForm = ({
   selectedPot,
-  currentUser,
 }: {
   selectedPot: PotResponse | null;
-  currentUser?: UserResponse;
 }) => {
-  const mode = useModalStore((state) => state.formMode);
-  const pickedValues: PotsValidationBody = {
-    name: selectedPot?.name ?? "",
-    target: selectedPot?.target ?? 1,
-    theme: selectedPot?.theme ?? "",
-  };
+  const {
+    mode,
+    closeModal,
+    handleSubmit,
+    onSubmit,
+    register,
+    errors,
+    currentColor,
+    setValue,
+    theme,
+    potThemes,
+  } = usePotsForm({ selectedPot });
 
-  const { handleSubmit, register, setValue, watch, formState } =
-    useForm<PotsValidationBody>({
-      defaultValues: mode === "new" ? defaultPotsValues : pickedValues,
-      resolver: zodResolver(validationPotSchema),
-    });
-
-  const { errors } = formState;
-
-  console.log(errors);
-  const { mutate: createPot } = useCreatePot();
-  const { mutate: updatePot } = useUpdatePot();
-
-  const closeModal = useModalStore((state) => state.closeModal);
-
-  const theme = watch("theme") || DEFAULT_POT_THEME.name;
-
-  const currentColor =
-    potThemes.find((p) => p.name === theme)?.value ?? DEFAULT_POT_THEME.value;
-
-  const onSubmit = (values: PotsValidationBody) => {
-    if (!currentUser) return;
-
-    if (mode === "new") {
-      createPot(
-        { user_id: currentUser.user_id, body: values },
-        {
-          onSuccess: () => {
-            toast.success("Pot created!");
-            closeModal();
-          },
-        },
-      );
-    }
-    if (mode === "edit" && selectedPot) {
-      updatePot(
-        {
-          user_id: currentUser.user_id,
-          pot_id: selectedPot.pot_id,
-          body: values,
-        },
-        {
-          onSuccess: () => {
-            toast.success("Pot updated!");
-            closeModal();
-          },
-        },
-      );
-    }
-  };
   return (
     <div className="flex flex-col gap-3 w-125">
       {/* Header */}
