@@ -7,8 +7,8 @@ import type {
 } from "../models";
 import { potsPaths } from "../potsPaths";
 
-export const getPots = async (user_id: number): Promise<PotResponse[]> => {
-  const data = await api.get<PotResponse[]>(potsPaths.get(user_id));
+export const getPots = async (): Promise<PotResponse[]> => {
+  const data = await api.get<PotResponse[]>(potsPaths.get());
   return data;
 };
 
@@ -37,7 +37,7 @@ export const deletePot = async ({
   user_id,
   pot_id,
 }: {
-  user_id: number;
+  user_id?: number;
   pot_id: number;
 }) => {
   await api.delete(potsPaths.delete(pot_id, user_id));

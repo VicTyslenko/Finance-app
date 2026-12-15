@@ -11,10 +11,10 @@ import {
 } from "./api/pots";
 import type { CreatePotBody, UpdatePotQuery } from "./models";
 
-export const useGetPots = ({ user_id }: { user_id: number }) =>
+export const useGetPots = () =>
   useQuery({
-    queryKey: ["pots", user_id],
-    queryFn: () => getPots(user_id),
+    queryKey: ["pots"],
+    queryFn: () => getPots(),
   });
 
 export const useCreatePot = () => {
@@ -43,7 +43,7 @@ export const useUpdatePot = () => {
 export const useDeletePot = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ user_id, pot_id }: { user_id: number; pot_id: number }) =>
+    mutationFn: ({ user_id, pot_id }: { user_id?: number; pot_id: number }) =>
       deletePot({ user_id, pot_id }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pots"] });

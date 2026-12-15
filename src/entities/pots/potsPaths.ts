@@ -1,9 +1,9 @@
 export const potsPaths = {
-  get: (id: number) => `/pots?user_id=${id}`,
+  get: () => `/pots`,
   create: (id: number) => `/pots?user_id=${id}`,
   update: (user_id: number, pot_id: number) =>
     `/pots/${pot_id}?user_id=${user_id}`,
-  delete: (pot_id: number, user_id: number) =>
+  delete: (pot_id: number, user_id?: number) =>
     `/pots/${pot_id}?user_id=${user_id}`,
   deposit: (user_id: number, pot_id: number) =>
     `/pots/${pot_id}/deposit?user_id=${user_id}`,
