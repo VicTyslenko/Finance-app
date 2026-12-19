@@ -6,7 +6,6 @@ import {
   useBudgetCreate,
   useUpdateBudget,
 } from "../../../../entities/budgets/hooks";
-import { useGetUser } from "../../../../entities/users/hooks";
 import { useModalStore } from "../../../../shared/components/modals/modals-store";
 import { parseErrorMessage } from "../../lib";
 import { budgetCategory } from "../../models";
@@ -24,8 +23,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
 
   const { errors } = formState;
 
-  const { data: currentUser } = useGetUser();
-
   const closeModal = useModalStore((state) => state.closeModal);
 
   const { mutate: createBudget, error } = useBudgetCreate();
@@ -42,7 +39,7 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
 
     if (mode === "new") {
       createBudget(
-        { userId: currentUser?.user_id, body: values },
+        { body: values },
         {
           onSuccess,
         },
@@ -54,7 +51,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       {
         budgetId: selectedBudget?.budget_id,
         body: values,
-        userId: currentUser?.user_id,
       },
       {
         onSuccess,

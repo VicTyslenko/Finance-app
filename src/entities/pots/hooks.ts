@@ -21,8 +21,7 @@ export const useCreatePot = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ user_id, body }: CreatePotBody) =>
-      createPot({ user_id, body }),
+    mutationFn: ({ body }: CreatePotBody) => createPot({ body }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pots"] });
     },
@@ -32,8 +31,7 @@ export const useCreatePot = () => {
 export const useUpdatePot = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ user_id, pot_id, body }: UpdatePotQuery) =>
-      editPot({ user_id, pot_id, body }),
+    mutationFn: ({ pot_id, body }: UpdatePotQuery) => editPot({ pot_id, body }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pots"] });
     },
@@ -43,8 +41,7 @@ export const useUpdatePot = () => {
 export const useDeletePot = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ user_id, pot_id }: { user_id?: number; pot_id: number }) =>
-      deletePot({ user_id, pot_id }),
+    mutationFn: ({ pot_id }: { pot_id: number }) => deletePot({ pot_id }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pots"] });
     },
@@ -56,13 +53,12 @@ export const usePotDeposit = () => {
   return useMutation({
     mutationFn: ({
       pot_id,
-      user_id,
+
       amount,
     }: {
       pot_id: number;
-      user_id: number;
       amount: number;
-    }) => setPotDeposit({ pot_id, user_id, body: { amount } }),
+    }) => setPotDeposit({ pot_id, body: { amount } }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pots"] });
     },
@@ -73,8 +69,8 @@ export const usePotWithdraw = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ user_id, pot_id, body }: WithdrawProps) =>
-      potWithdraw({ user_id, pot_id, body }),
+    mutationFn: ({ pot_id, body }: WithdrawProps) =>
+      potWithdraw({ pot_id, body }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pots"] }),
   });
 };

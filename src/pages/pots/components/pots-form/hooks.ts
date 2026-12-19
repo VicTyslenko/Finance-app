@@ -4,7 +4,6 @@ import { toast } from "react-toastify";
 
 import { useCreatePot, useUpdatePot } from "../../../../entities/pots/hooks";
 import type { PotResponse } from "../../../../entities/pots/models";
-import { useGetUser } from "../../../../entities/users/hooks";
 import { useModalStore } from "../../../../shared/components/modals/modals-store";
 
 import { DEFAULT_POT_THEME, defaultPotsValues, potThemes } from "./data";
@@ -15,8 +14,6 @@ export const usePotsForm = ({
 }: {
   selectedPot: PotResponse | null;
 }) => {
-  const { data: currentUser } = useGetUser();
-
   const mode = useModalStore((state) => state.formMode);
 
   const pickedValues: PotsValidationBody = {
@@ -33,7 +30,6 @@ export const usePotsForm = ({
 
   const { errors } = formState;
 
-  console.log(errors);
   const { mutate: createPot } = useCreatePot();
   const { mutate: updatePot } = useUpdatePot();
 
@@ -45,11 +41,9 @@ export const usePotsForm = ({
     potThemes.find((p) => p.name === theme)?.value ?? DEFAULT_POT_THEME.value;
 
   const onSubmit = (values: PotsValidationBody) => {
-    if (!currentUser) return;
-
     if (mode === "new") {
       createPot(
-        { user_id: currentUser.user_id, body: values },
+        { body: values },
         {
           onSuccess: () => {
             toast.success("Pot created!");
@@ -61,7 +55,6 @@ export const usePotsForm = ({
     if (mode === "edit" && selectedPot) {
       updatePot(
         {
-          user_id: currentUser.user_id,
           pot_id: selectedPot.pot_id,
           body: values,
         },

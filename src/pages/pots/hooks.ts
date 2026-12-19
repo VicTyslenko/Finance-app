@@ -3,7 +3,6 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 
 import { useDeletePot, useGetPots } from "../../entities/pots/hooks";
-import { useGetUser } from "../../entities/users/hooks";
 import {
   useModalStore,
   useWarnModalStore,
@@ -15,8 +14,6 @@ export const usePotsPage = () => {
   const formMode = useModalStore((state) => state.formMode);
   const warningModal = useWarnModalStore((state) => state.isOpen);
   const closeWarnModal = useWarnModalStore((state) => state.closeWarnModal);
-
-  const { data: currentUser } = useGetUser();
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -30,7 +27,7 @@ export const usePotsPage = () => {
     const potName = currentPot?.name;
 
     deletePot(
-      { user_id: currentUser?.user_id, pot_id: selectedId },
+      { pot_id: selectedId },
       {
         onSuccess: () => {
           toast.success(`Pot ${potName} deleted successfully`);

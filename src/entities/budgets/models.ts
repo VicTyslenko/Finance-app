@@ -7,7 +7,6 @@ export type CreateBudgetBody = {
 
 export type Budget = {
   body: CreateBudgetBody;
-  userId?: number;
 };
 
 export type BudgetResponse = {

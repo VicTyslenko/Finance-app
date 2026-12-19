@@ -9,7 +9,7 @@ export const useMainContent = () => {
   const [searchParams] = useSearchParams();
   const currentPage = searchParams.get("page") ?? NAV_TABS.OVERVIEW;
 
-  const { data: transactions = [] } = useGetTransactions({ user_id: 2 });
+  const { data: transactions = [] } = useGetTransactions();
   const limitedTransactions = transactions.slice(0, 5);
 
   const income = transactions

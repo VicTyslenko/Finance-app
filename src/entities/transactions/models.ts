@@ -9,6 +9,5 @@ export type TransactionsResponse = {
 };
 
 export type TransParams = {
-  user_id: number;
   limit?: number;
 };
