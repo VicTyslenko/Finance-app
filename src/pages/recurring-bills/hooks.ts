@@ -1,9 +1,9 @@
 import { useGetRecurringBills } from "../../entities/recurring-bills/hooks";
 
-import { DUE_SOON_DAYS, user_id } from "./data";
+import { DUE_SOON_DAYS } from "./data";
 
 export const useRecurringBills = () => {
-  const { data: recurringBills = [] } = useGetRecurringBills(user_id);
+  const { data: recurringBills = [] } = useGetRecurringBills();
   const total = recurringBills?.reduce((acc, b) => acc + b.amount, 0) || 0;
 
   // Paid calculations

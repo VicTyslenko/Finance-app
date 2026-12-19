@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -11,13 +12,16 @@ import { budgetCategory } from "../../models";
 
 import { budgetThemes, DEFAULT_THEME, defaultValues } from "./data";
 import type { BudgetFormProps } from "./models";
-import { type BudgetValidationBody } from "./validation";
+import { validationSchema, type BudgetValidationBody } from "./validation";
 
 export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
-  const { register, handleSubmit, watch, setValue, reset } =
+  const { register, handleSubmit, watch, setValue, reset, formState } =
     useForm<BudgetValidationBody>({
       defaultValues: selectedBudget ? selectedBudget : defaultValues,
+      resolver: zodResolver(validationSchema),
     });
+
+  const { errors } = formState;
 
   const closeModal = useModalStore((state) => state.closeModal);
 
@@ -33,12 +37,13 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       toast.success(`${message}`);
     };
 
-    const onError = (err: Error) => {
-      toast.error(parseErrorMessage(err) || "Something went wrong");
-      closeModal();
-    };
     if (mode === "new") {
-      createBudget({ userId: 2, body: values }, { onSuccess, onError });
+      createBudget(
+        { body: values },
+        {
+          onSuccess,
+        },
+      );
       return;
     }
     if (!selectedBudget) return;
@@ -46,9 +51,10 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
       {
         budgetId: selectedBudget?.budget_id,
         body: values,
-        userId: 2,
       },
-      { onSuccess, onError },
+      {
+        onSuccess,
+      },
     );
   };
 
@@ -58,7 +64,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
     budgetThemes.find((o) => o.name === theme)?.value ?? DEFAULT_THEME.value;
 
   const errorMessage = parseErrorMessage(error);
-
   return {
     closeModal,
     category,
@@ -69,5 +74,6 @@ export const useBudgetForm = ({ selectedBudget, mode }: BudgetFormProps) => {
     handleSubmit,
     setValue,
     theme,
+    errors,
   };
 };

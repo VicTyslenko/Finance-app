@@ -19,7 +19,7 @@ export const useBudgetsPage = () => {
   const formMode = useModalStore((state) => state.formMode);
 
   // Tanstack data/mutation
-  const { data: budgets = [] } = useGetBudgets(2);
+  const { data: budgets = [] } = useGetBudgets();
   const { mutate: deleteBudget } = useDeleteBudget();
 
   const selectedBudget = budgets.find((b) => b.budget_id === selectedId);
@@ -33,7 +33,7 @@ export const useBudgetsPage = () => {
     if (!selectedId) return;
 
     deleteBudget(
-      { budgetId: selectedId, userId: 2 },
+      { budgetId: selectedId },
       {
         onSuccess: () => {
           setSelectedId(null);

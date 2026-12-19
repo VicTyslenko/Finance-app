@@ -8,17 +8,17 @@ import {
 } from "./api/budgets";
 import type { Budget, UpdateBudget } from "./models";
 
-export const useGetBudgets = (id: number) => {
+export const useGetBudgets = () => {
   return useQuery({
-    queryKey: ["budgets", id],
-    queryFn: () => getBudgets(id),
+    queryKey: ["budgets"],
+    queryFn: () => getBudgets(),
   });
 };
 
 export const useBudgetCreate = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ userId, body }: Budget) => createBudget({ userId, body }),
+    mutationFn: ({ body }: Budget) => createBudget({ body }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
     },
@@ -28,8 +28,8 @@ export const useBudgetCreate = () => {
 export const useDeleteBudget = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ budgetId, userId }: { budgetId: number; userId: number }) =>
-      deleteBudget({ budgetId, userId }),
+    mutationFn: ({ budgetId }: { budgetId: number }) =>
+      deleteBudget({ budgetId }),
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
@@ -41,8 +41,8 @@ export const useUpdateBudget = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ userId, body, budgetId }: UpdateBudget) =>
-      updateBudget({ userId, budgetId, body }),
+    mutationFn: ({ budgetId, body }: UpdateBudget) =>
+      updateBudget({ budgetId, body }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
     },

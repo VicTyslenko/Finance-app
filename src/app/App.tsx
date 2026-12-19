@@ -36,8 +36,8 @@ export const App = () => {
         <Route element={<RequireAuth />}>
           <Route path="/" element={<Dashboard />} />
         </Route>
-      </Routes>
-      <ToastContainer />
+      </Routes> 
+      <ToastContainer position="bottom-right" />
     </>
   );
 };

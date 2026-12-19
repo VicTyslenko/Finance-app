@@ -1,4 +1,3 @@
-
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -27,10 +26,6 @@ export const usePotsMoneyForm = ({
   const initialAmount = selectedPot?.total ?? 0;
   const inputValue = watch("amount") || 0;
 
-  const headerText =
-    mode === "add money" ? "Add to ‘Savings’" : "Withdraw from ‘Savings’";
-  const progressTheme = mode === "add money" ? "green" : "brown";
-
   //   Display the amount when user typing
   const resultAmount = (): number => {
     let result = 0;
@@ -50,7 +45,6 @@ export const usePotsMoneyForm = ({
     if (mode === "add money") {
       setPotDeposit(
         {
-          user_id: 2,
           pot_id: selectedPot?.pot_id,
           amount: values.amount,
         },
@@ -64,7 +58,6 @@ export const usePotsMoneyForm = ({
     } else if (mode === "withdraw") {
       potWithdraw(
         {
-          user_id: 2,
           pot_id: selectedPot.pot_id,
           body: { amount: values.amount },
         },
@@ -77,6 +70,11 @@ export const usePotsMoneyForm = ({
       );
     }
   };
+
+  const headerText =
+    mode === "add money" ? "Add to ‘Savings’" : "Withdraw from ‘Savings’";
+  const progressTheme = mode === "add money" ? "green" : "brown";
+
   return {
     onSubmit,
     resultAmount,

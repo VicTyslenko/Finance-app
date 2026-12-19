@@ -5,7 +5,7 @@ import { themeByName } from "../../../pots/components/pots-form/data";
 import { ContentHeader } from "../content-header";
 
 export const Pots = () => {
-  const { data: potsData = [] } = useGetPots({ user_id: 2 });
+  const { data: potsData = [] } = useGetPots();
   const totalSaved = potsData?.reduce((acc, p) => acc + p.total, 0);
 
   return (

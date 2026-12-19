@@ -2,13 +2,11 @@ import type { BudgetTheme, Category } from "../../shared/models";
 
 export type CreateBudgetBody = {
   category: string;
-  maximum_spend: string;
   theme: string;
 };
 
 export type Budget = {
   body: CreateBudgetBody;
-  userId: number;
 };
 
 export type BudgetResponse = {
