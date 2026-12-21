@@ -1,4 +1,4 @@
-import { ApiError } from "../../shared/client";
+import { ApiError } from "../client";
 
 export const parseErrorMessage = (error: Error | null) => {
   if (!(error instanceof ApiError)) return error?.message ?? "";
