@@ -13,7 +13,7 @@ export const ProgressBar = ({
 }) => {
   return (
     <div
-      className={`bg-[#f8f4f0] rounded-md ${noPadding ? "p-0" : "p-1.5"} w-full`}
+      className={`bg-beige-100 rounded-md ${noPadding ? "p-0" : "p-1.5"} w-full`}
       style={{ height }}
     >
       <div

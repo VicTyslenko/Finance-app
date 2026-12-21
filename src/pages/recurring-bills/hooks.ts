@@ -54,8 +54,8 @@ export const useRecurringBills = () => {
       title: "Due Soon",
       value: dueSoonValue,
       qty: dueSoonQty,
-      titleColor: "text-[#C94736]",
-      valueColor: "text-[#C94736]",
+      titleColor: "text-brand-red",
+      valueColor: "text-brand-red",
     },
   ];
 

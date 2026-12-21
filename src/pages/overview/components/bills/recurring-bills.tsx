@@ -20,7 +20,7 @@ export const RecurringBills = () => {
           due: dueSoonValue.toFixed(2),
         }).map((b) => (
           <div
-            className={`pt-5 pr-3 pb-5 pl-3 flex justify-between items-center rounded-lg bg-[#F8F4F0] border-l-3 ${b.border}`}
+            className={`pt-5 pr-3 pb-5 pl-3 flex justify-between items-center rounded-lg bg-beige-100 border-l-3 ${b.border}`}
             key={b.id}
           >
             <p className="text-sm text-gray-700">{b.title}</p>

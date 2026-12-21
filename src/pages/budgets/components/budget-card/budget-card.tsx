@@ -74,7 +74,7 @@ export const BudgetCard = ({
         </div>
 
         <div className="flex flex-1 gap-3">
-          <div className="w-1 rounded-full self-stretch bg-[#f8f4f0]" />
+          <div className="w-1 rounded-full self-stretch bg-beige-100" />
           <div className="flex flex-col gap-1">
             <span className="font-semibold text-gray-500 text-sm">
               Remaining
@@ -85,7 +85,7 @@ export const BudgetCard = ({
       </div>
 
       {/* Latest spending info */}
-      <div className="mt-4 bg-[#f8f4f0] p-5 rounded-lg">
+      <div className="mt-4 bg-beige-100 p-5 rounded-lg">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-black text-md font-bold">Latest Spending</h2>
           <button
