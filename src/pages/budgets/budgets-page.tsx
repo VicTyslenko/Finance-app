@@ -51,7 +51,7 @@ export const BudgetsPage = ({
         <div className="flex gap-4">
           <div className="bg-white rounded-lg p-8 flex flex-2 flex-col max-h-fit gap-4">
             <div className="flex p-5">
-              {<Chart totalSpend={totalSpend} limit={limit} />}
+              <Chart totalSpend={totalSpend} limit={limit} budgets={budgets} />
             </div>
 
             {/* Summary */}

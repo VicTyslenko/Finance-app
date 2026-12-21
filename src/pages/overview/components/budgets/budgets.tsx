@@ -1,20 +1,22 @@
-
 import { BUDGETS_THEMES } from "../../../../shared/models";
 import { useBudgetsPage } from "../../../budgets/hooks";
 import { ContentHeader } from "../content-header";
 
-// import { budgets } from "../data";
 import { Chart } from "./chart/chart";
 
 export const Budgets = ({ totalSpend }: { totalSpend: number }) => {
   const { budgets, limit } = useBudgetsPage();
   return (
     <div className="bg-white shadow-xl p-5 rounded-md pb-25">
-      <ContentHeader title="Budgets" details="See details" navigateTo="budgets" />
+      <ContentHeader
+        title="Budgets"
+        details="See details"
+        navigateTo="budgets"
+      />
 
       {/* Chart wrapper */}
       <div className="flex gap-2 items-center ">
-        <Chart limit={limit} totalSpend={totalSpend} />
+        <Chart limit={limit} totalSpend={totalSpend} budgets={budgets} />
 
         <div className="flex flex-col gap-2">
           {budgets.map((b) => {

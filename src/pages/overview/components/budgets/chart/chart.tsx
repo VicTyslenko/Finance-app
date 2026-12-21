@@ -2,66 +2,72 @@ import { useEffect, useRef } from "react";
 
 import * as echarts from "echarts";
 
-
-import { budgets } from "../../data";
+import type { BudgetResponse } from "../../../../../entities/budgets/models";
+import { BUDGETS_THEMES } from "../../../../../shared/models";
 
 import type { ChartProps } from "./models";
 
-const option = ({
-  totalSpend,
-  limit,
-}: {
-  totalSpend: number;
-  limit: number;
-}) => ({
-  // Sits inside the hole of the donut
-  title: {
-    text: `$${totalSpend}`,
-    subtext: `of $${limit} limit`,
-    top: "center",
-    itemGap: 2,
-    textStyle: { fontSize: 32, fontWeight: "bold", color: "#201F24" },
-    subtextStyle: { fontSize: 12, color: "#696868" },
-  },
-  tooltip: {
-    trigger: "item",
-    valueFormatter: (value: number) => `$${value}`,
-  },
-  series: [
-    {
-      name: "Budgets",
-      type: "pie",
-      radius: ["82%", "100%"],
-      avoidLabelOverlap: false,
-      label: {
-        show: false,
-        position: "center",
-      },
-      labelLine: {
-        show: false,
-      },
-      data: budgets,
-    },
-    // Inner ring — same slices, washed out
-    {
-      name: "Budgets",
-      type: "pie",
-      radius: ["60%", "82%"],
-      avoidLabelOverlap: false,
-      label: {
-        show: false,
-      },
-      labelLine: {
-        show: false,
-      },
-      itemStyle: { opacity: 0.45 },
-      silent: true,
-      data: budgets,
-    },
-  ],
-});
+// One slice per budget, sized by its limit and coloured by its theme
+const toSlices = (budgets: BudgetResponse[]) =>
+  budgets.map((b) => ({
+    name: b.category,
+    value: Number(b.maximum_spend),
+    itemStyle: { color: BUDGETS_THEMES[b.theme] },
+  }));
 
-export const Chart = ({ limit, totalSpend }: ChartProps) => {
+const option = ({ totalSpend, limit, budgets }: ChartProps) => {
+  const slices = toSlices(budgets);
+
+  return {
+    // Sits inside the hole of the donut
+    title: {
+      text: `$${totalSpend}`,
+      subtext: `of $${limit} limit`,
+      top: "center",
+      itemGap: 2,
+      textStyle: { fontSize: 32, fontWeight: "bold", color: "#201F24" },
+      subtextStyle: { fontSize: 12, color: "#696868" },
+    },
+    tooltip: {
+      trigger: "item",
+      valueFormatter: (value: number) => `$${value}`,
+    },
+    series: [
+      {
+        name: "Budgets",
+        type: "pie",
+        radius: ["82%", "100%"],
+        avoidLabelOverlap: false,
+        label: {
+          show: false,
+          position: "center",
+        },
+        labelLine: {
+          show: false,
+        },
+        data: slices,
+      },
+      // Inner ring — same slices, washed out
+      {
+        name: "Budgets",
+        type: "pie",
+        radius: ["60%", "82%"],
+        avoidLabelOverlap: false,
+        label: {
+          show: false,
+        },
+        labelLine: {
+          show: false,
+        },
+        itemStyle: { opacity: 0.45 },
+        silent: true,
+        data: slices,
+      },
+    ],
+  };
+};
+
+export const Chart = ({ limit, totalSpend, budgets }: ChartProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
 
@@ -85,8 +91,8 @@ export const Chart = ({ limit, totalSpend }: ChartProps) => {
 
   // Push new data into the existing chart whenever the props change
   useEffect(() => {
-    chartRef.current?.setOption(option({ totalSpend, limit }));
-  }, [totalSpend, limit]);
+    chartRef.current?.setOption(option({ totalSpend, limit, budgets }));
+  }, [totalSpend, limit, budgets]);
 
   return <div ref={containerRef} className="h-60 w-50 flex-1" />;
 };
