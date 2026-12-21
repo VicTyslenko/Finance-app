@@ -15,6 +15,9 @@ export const usePotsMoneyForm = ({
   selectedPot: PotResponse | null;
 }) => {
   const target = selectedPot?.target || 1;
+  const total = selectedPot?.total || 0;
+
+  const progress = (total * 100) / target;
 
   const { handleSubmit, register, watch, formState, setError } =
     useForm<DepositBody>({
@@ -93,6 +96,7 @@ export const usePotsMoneyForm = ({
     }
   };
 
+  // Styles constants
   const headerText =
     mode === "add money" ? "Add to ‘Savings’" : "Withdraw from ‘Savings’";
   const progressTheme = mode === "add money" ? "green" : "brown";
@@ -107,5 +111,6 @@ export const usePotsMoneyForm = ({
     closeModal,
     mode,
     errors,
+    progress,
   };
 };

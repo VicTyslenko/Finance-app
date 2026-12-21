@@ -21,6 +21,7 @@ export const PotsMoneyForm = ({
     closeModal,
     mode,
     errors,
+    progress,
   } = usePotsMoneyForm({ selectedPot });
 
   return (
@@ -44,11 +45,11 @@ export const PotsMoneyForm = ({
         <span className="text-3xl text-black font-bold">${resultAmount()}</span>
       </div>
 
-      <ProgressBar progress={40} theme={progressTheme} noPadding height={10} />
+      <ProgressBar progress={progress} theme={progressTheme} noPadding height={10} />
 
       <div className="flex justify-between items-center">
         <span className="text-[#696868] text-[12px] font-semibold">
-          Percentage
+         {progress.toPrecision(3)}%
         </span>
         <span className="text-[#696868] text-[14px]">
           Target of {selectedPot?.target}
