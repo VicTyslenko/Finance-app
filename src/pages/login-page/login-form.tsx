@@ -65,11 +65,11 @@ export const LoginForm = () => {
           <span className="text-red-600 text-sm">{error.message}</span>
         )}
         <div className="flex items-center gap-2 justify-center mt-4">
-          <p className="text-[#696868] text-[14px] font-medium">
+          <p className="text-grey-500 text-[14px] font-medium">
             Need to create an account?
           </p>
           <Link
-            className="text-[#201F24] text-[14px] font-bold underline cursor-pointer"
+            className="text-grey-900 text-[14px] font-bold underline cursor-pointer"
             to="/sign-up"
           >
             Sign Up

@@ -39,7 +39,7 @@ export const Tabs = ({ minimized }: Props) => {
               aria-hidden
               style={{ "--icon": `url(${logoPath(t.icon)})` } as CSSProperties}
               className={`size-5 shrink-0 mask-(--icon) mask-center mask-no-repeat mask-contain ${
-                isActive ? "bg-[#277c78]" : "bg-current"
+                isActive ? "bg-brand-green" : "bg-current"
               }`}
             />
             {!minimized && t.title}

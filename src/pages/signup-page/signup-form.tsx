@@ -74,11 +74,11 @@ export const SignUpForm = () => {
           </DefaultButton>
         </form>
         <div className="flex items-center gap-2 justify-center mt-4">
-          <p className="text-[#696868] text-[14px] font-medium">
+          <p className="text-grey-500 text-[14px] font-medium">
             Already have an account?
           </p>
           <Link
-            className="text-[#201F24] text-[14px] font-bold underline cursor-pointer"
+            className="text-grey-900 text-[14px] font-bold underline cursor-pointer"
             to="/login"
           >
             Login

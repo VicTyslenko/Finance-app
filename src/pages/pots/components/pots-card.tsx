@@ -60,10 +60,10 @@ export const PotsCard = ({
         noPadding
       />
       <div className="flex justify-between items-center mt-4">
-        <span className="text-[#696868] text-[12px] font-semibold">
+        <span className="text-grey-500 text-[12px] font-semibold">
           {percentageSaved.toPrecision(3)}%
         </span>
-        <span className="text-[#696868] text-[14px]">Target of ${target}</span>
+        <span className="text-grey-500 text-[14px]">Target of ${target}</span>
       </div>
       {/* Action buttons */}
       <div className="flex items-center gap-5 mt-5">

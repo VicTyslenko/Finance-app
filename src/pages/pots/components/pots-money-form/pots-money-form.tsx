@@ -48,10 +48,10 @@ export const PotsMoneyForm = ({
       <ProgressBar progress={progress} theme={progressTheme} noPadding height={10} />
 
       <div className="flex justify-between items-center">
-        <span className="text-[#696868] text-[12px] font-semibold">
+        <span className="text-grey-500 text-[12px] font-semibold">
          {progress.toPrecision(3)}%
         </span>
-        <span className="text-[#696868] text-[14px]">
+        <span className="text-grey-500 text-[14px]">
           Target of {selectedPot?.target}
         </span>
       </div>

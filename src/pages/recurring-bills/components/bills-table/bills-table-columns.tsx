@@ -51,7 +51,7 @@ export const billsColumns: Array<ColumnDef<typeof features, RecBillsResponse>> =
       header: "Amount",
       cell: (info) => {
         const { amount, paid, due_day } = info.row.original;
-        const color = isDueSoon(due_day, paid) ? "#C94736" : "#201F24";
+        const color = isDueSoon(due_day, paid) ? "var(--color-brand-red)" : "var(--color-grey-900)";
 
         return (
           <span style={{ color }} className="text-black font-bold text-md">
