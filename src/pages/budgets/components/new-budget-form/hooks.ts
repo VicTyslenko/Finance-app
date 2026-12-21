@@ -7,7 +7,7 @@ import {
   useUpdateBudget,
 } from "../../../../entities/budgets/hooks";
 import { useModalStore } from "../../../../shared/components/modals/modals-store";
-import { parseErrorMessage } from "../../lib";
+import { parseErrorMessage } from "../../../../shared/lib/parse-error-message";
 import { budgetCategory } from "../../models";
 
 import { budgetThemes, DEFAULT_THEME, defaultValues } from "./data";

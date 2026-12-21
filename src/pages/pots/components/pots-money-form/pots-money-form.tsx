@@ -20,6 +20,7 @@ export const PotsMoneyForm = ({
     resultAmount,
     closeModal,
     mode,
+    errors,
   } = usePotsMoneyForm({ selectedPot });
 
   return (
@@ -49,7 +50,9 @@ export const PotsMoneyForm = ({
         <span className="text-[#696868] text-[12px] font-semibold">
           Percentage
         </span>
-        <span className="text-[#696868] text-[14px]">Target of $100</span>
+        <span className="text-[#696868] text-[14px]">
+          Target of {selectedPot?.target}
+        </span>
       </div>
       <form onSubmit={handleSubmit(onSubmit)}>
         <label className="text-xs text-gray-500 font-semibold" htmlFor="amount">
@@ -60,6 +63,11 @@ export const PotsMoneyForm = ({
           {...register("amount", { valueAsNumber: true })}
           placeholder="$"
         />
+        {errors && (
+          <span className="text-sm text-red-600 font-medium">
+            {errors.amount?.message}
+          </span>
+        )}
         <DefaultButton
           type="submit"
           variant="secondary"
