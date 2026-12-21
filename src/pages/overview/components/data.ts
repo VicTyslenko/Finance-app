@@ -6,28 +6,6 @@ export const kpiCards = ({ balance, income, expenses }: KPICardsProps) => [
   { title: "Expenses", value: expenses },
 ];
 
-export const budgets = [
-  {
-    name: "Entertainment",
-    value: 50,
-    itemStyle: { color: "#277C78", border: "border-green-800" },
-  },
-  {
-    name: "Bills",
-    value: 750,
-    itemStyle: { color: "#82C9D7", border: "border-cyan-600" },
-  },
-  {
-    name: "Dining Out",
-    value: 75,
-    itemStyle: { color: "#F2CDAC", border: "border-gray-400" },
-  },
-  {
-    name: "Personal Care",
-    value: 100,
-    itemStyle: { color: "#626070", border: "border-yellow-400" },
-  },
-];
 export const budgetSpent = 338;
 
 export const details = [
