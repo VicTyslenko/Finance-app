@@ -30,7 +30,7 @@ export const DefaultDropdown = ({
   const listId = useId();
 
   useEffect(() => {
-    // if (!expanded) return;
+    if (!expanded) return;
     const handleClickOutside = (event: MouseEvent) => {
       if (!dropdownRef.current?.contains(event.target as Node))
         setExpanded(false);
@@ -42,7 +42,13 @@ export const DefaultDropdown = ({
   }, [expanded]);
 
   return (
-    <div ref={dropdownRef} className={`flex items-center gap-2`}>
+    <div
+      ref={dropdownRef}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setExpanded(false);
+      }}
+      className={`flex items-center gap-2`}
+    >
       {label && <p className="text-gray-600 text-sm">{label}</p>}
 
       <div className={`relative ${customClass ?? ""}`}>

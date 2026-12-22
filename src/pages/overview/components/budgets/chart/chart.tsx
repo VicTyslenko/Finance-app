@@ -12,7 +12,12 @@ const toSlices = (budgets: BudgetResponse[]) =>
   budgets.map((b) => ({
     name: b.category,
     value: Number(b.maximum_spend),
-    itemStyle: { color: BUDGETS_THEMES[b.theme] },
+    itemStyle: {
+      color: BUDGETS_THEMES[b.theme],
+      // Thin white gap between slices so neighbouring colours don't blur together
+      borderColor: "#fff",
+      borderWidth: 2,
+    },
   }));
 
 const option = ({ totalSpend, limit, budgets }: ChartProps) => {

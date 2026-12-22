@@ -9,14 +9,16 @@ export const categories = {
 
 export type Category = (typeof categories)[keyof typeof categories];
 
+// Colour-blind-safe palette, validated in this order (neighbours stay distinct).
+// No red: it's reserved for danger. Names are stored in the database.
 export const BUDGETS_THEMES = {
-  Green: "#08751C",
-  Yellow: "#FFFF00",
-  Cyan: "#00FFFF",
-  Turqouise: "#40E0D0",
-  Navy: "#000080",
-  Red: "#FF0000",
-  Purple: "#800080",
+  Blue: "#257DE0",
+  Orange: "#F47230",
+  Aqua: "#00B894",
+  Yellow: "#F2A600",
+  Pink: "#EE7FAC",
+  Green: "#008A17",
+  Violet: "#6A4CE2",
 } as const;
 
 export type BudgetTheme = keyof typeof BUDGETS_THEMES;

@@ -1,15 +1,11 @@
 import type { CreateBudgetBody } from "../../../../entities/budgets/models";
+import { BUDGETS_THEMES } from "../../../../shared/models";
 import { budgetCategory } from "../../models";
 
-export const budgetThemes = [
-  { name: "Green", value: "#08751C" },
-  { name: "Yellow", value: "#FFFF00" },
-  { name: "Cyan", value: "#00FFFF" },
-  { name: "Turqouise", value: "#40E0D0" },
-  { name: "Navy", value: "#000080" },
-  { name: "Red", value: "#FF0000" },
-  { name: "Purple", value: "#800080" },
-];
+// Built from BUDGETS_THEMES so the form, list and chart share one set of colours
+export const budgetThemes = Object.entries(BUDGETS_THEMES).map(
+  ([name, value]) => ({ name, value }),
+);
 
 export const DEFAULT_THEME = budgetThemes[0];
 
