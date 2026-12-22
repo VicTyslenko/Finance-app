@@ -16,7 +16,6 @@ export const BUDGETS_THEMES = {
   Orange: "#F47230",
   Aqua: "#00B894",
   Yellow: "#F2A600",
-  Pink: "#EE7FAC",
   Green: "#008A17",
   Violet: "#6A4CE2",
 } as const;
