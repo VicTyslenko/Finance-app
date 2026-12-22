@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type HTMLAttributes,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 
@@ -41,12 +42,18 @@ export const DefaultDropdown = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [expanded]);
 
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") setExpanded(false);
+
+    
+    const focusedEl = event.target;
+    
+  };
+
   return (
     <div
       ref={dropdownRef}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setExpanded(false);
-      }}
+      onKeyDown={handleKeyDown}
       className={`flex items-center gap-2`}
     >
       {label && <p className="text-gray-600 text-sm">{label}</p>}

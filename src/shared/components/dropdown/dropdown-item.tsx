@@ -16,17 +16,16 @@ export const DropdownItem = ({
       <button
         type="button"
         onClick={() => onSelect(text)}
-
-        className="flex items-center justify-items-end w-full cursor-pointer"
+        className="flex items-center justify-items-end w-full cursor-pointer gap-2"
       >
         {color ? (
-          <div className="flex items-center gap-2">
+          <>
             <span
               className={`w-3 h-3 rounded-full`}
               style={{ backgroundColor: color }}
             />
             {text}
-          </div>
+          </>
         ) : (
           text
         )}
